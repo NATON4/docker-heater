@@ -1,0 +1,30 @@
+services:
+  heater:
+    build: .
+    environment:
+      MEM_MB: "2048"
+    depends_on:
+      - db
+
+  stress:
+    build:
+      context: .
+      dockerfile: Dockerfile.stress
+    environment:
+      STRESS_CPU: "0"
+      STRESS_VM: "2"
+      STRESS_VM_BYTES: "1G"
+      STRESS_IO: "4"
+      STRESS_TIMEOUT: "60s"
+
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: heatlab
+    volumes:
+      - db_data:/var/lib/postgresql/data
+
+volumes:
+  db_data:

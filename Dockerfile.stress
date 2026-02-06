@@ -1,0 +1,11 @@
+FROM alpine:3.19
+
+RUN apk add --no-cache stress-ng
+
+ENV STRESS_CPU=0 \
+    STRESS_VM=2 \
+    STRESS_VM_BYTES=1G \
+    STRESS_IO=4 \
+    STRESS_TIMEOUT=60s
+
+CMD ["sh", "-c", "while true; do stress-ng --cpu ${STRESS_CPU} --cpu-method matrixprod --vm ${STRESS_VM} --vm-bytes ${STRESS_VM_BYTES} --io ${STRESS_IO} --timeout ${STRESS_TIMEOUT}; done"]
